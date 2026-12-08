@@ -847,13 +847,13 @@ body.bgdark .device{box-shadow:inset 0 0 0 1.5px #8a8f97,inset 0 0 0 5px #1a1b1e
 .iconbtn:hover{background:var(--surface2)}
 .iconbtn svg{width:26px;height:26px}
 .iconbtn .dot{position:absolute;top:8px;right:9px;width:9px;height:9px;border-radius:50%;background:var(--danger);box-shadow:0 0 0 2px var(--header)}
-.back{display:none}.app.stacked .back{display:grid}.app.stacked .logo{display:none}
+.back{display:none}.app.backok .back{display:grid}.app.backok .logo{display:none}
 .views{flex:1;position:relative;overflow:hidden;overflow:clip}
 .view{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;display:none;background:var(--bg);scrollbar-width:none;padding-bottom:28px}
 .view::-webkit-scrollbar{display:none}
 .view.on{display:block}
 .view.anim{animation:pushin .28s cubic-bezier(.2,.8,.2,1)}
-.tabbar{flex:none;height:88px;padding:6px 4px 28px;display:grid;grid-template-columns:repeat(4,1fr);background:var(--header);border-top:1px solid var(--border);z-index:30;position:relative}
+.tabbar{flex:none;height:88px;padding:6px 4px 28px;display:grid;grid-template-columns:repeat(5,1fr);background:var(--header);border-top:1px solid var(--border);z-index:30;position:relative}
 .tab{border:0;background:none;color:var(--text2);display:flex;flex-direction:column;align-items:center;gap:2px;font:600 12px/16px var(--font);cursor:pointer;padding:2px 0 0}
 .tab .pill{width:58px;height:32px;border-radius:16px;display:grid;place-items:center}
 .tab svg{width:25px;height:25px}
@@ -883,7 +883,7 @@ body.bgdark .device{box-shadow:inset 0 0 0 1.5px #8a8f97,inset 0 0 0 5px #1a1b1e
 .btn-danger{background:var(--danger-soft);color:var(--danger)}
 .btn.sm{min-height:44px;font-size:15px;padding:0 14px;border-radius:12px}
 .btn:disabled{opacity:.55;cursor:default}
-.rb{font:700 15px/1 var(--mono);min-width:34px;height:30px;border-radius:8px;display:inline-grid;place-items:center;padding:0 7px;color:#fff;background:var(--route-west);flex:none}
+.rb{font:700 15px/1 var(--mono);min-width:34px;height:30px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;gap:3px;padding:0 8px 0 6px;color:#fff;background:var(--route-west);flex:none}
 .rb.east{background:var(--route-east);color:#0B0C10;border-radius:15px}
 .rb.big{min-width:48px;height:42px;font-size:20px;border-radius:11px}.rb.big.east{border-radius:21px}
 .st{font:700 13px/18px var(--font);padding:3px 9px;border-radius:999px;display:inline-flex;gap:5px;align-items:center;white-space:nowrap}
@@ -1320,7 +1320,8 @@ textarea{resize:none}
 .tpill:focus-visible,.tjump:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
 .stickybar .btn{pointer-events:auto}
 /* bottom action button sits at the end of the page content and scrolls with it (never floats) */
-.view > .stickybar{position:static;margin-top:0;padding:4px 16px 14px;pointer-events:auto}
+.view > .stickybar{position:sticky;bottom:0;margin:0;padding:16px 16px 12px;pointer-events:none;background:linear-gradient(to bottom,transparent,var(--bg) 22px)}
+.view > .stickybar .btn{box-shadow:0 6px 18px rgba(11,92,173,.28)}
 .rrow .rchev{width:20px;height:20px;color:var(--text2);flex:none;margin-left:-4px}
 /* ===== Home search + place card ===== */
 .hsq{display:flex;align-items:center;gap:8px}
@@ -1361,6 +1362,58 @@ textarea{resize:none}
 .minimap.full{position:absolute;inset:0;height:auto;z-index:25;border-radius:0;border:0;box-shadow:none}
 .minimap.full .mapexp{top:14px;right:14px}
 .minimap.full .nbctl{right:14px;bottom:18px}
+
+/* ---- Phase 4 refinements ---- */
+.tfwrap{display:flex;align-items:center;gap:8px;margin-top:12px}
+.tfstack{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.tfbox{display:flex;align-items:center;gap:6px;background:var(--surface2);border-radius:14px;box-shadow:inset 0 0 0 1px var(--border);padding:7px 8px 7px 14px;min-height:60px}
+.tfbox:focus-within{box-shadow:inset 0 0 0 2px var(--primary)}
+.tfmain{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;cursor:text}
+.tfl{font:600 12px var(--font);color:var(--text2);display:flex;align-items:center;gap:6px;letter-spacing:.01em}
+.tfl .dot{width:10px;height:10px;border-radius:50%;border:2.5px solid var(--primary);box-sizing:border-box}
+.tfl svg{width:13px;height:13px;color:var(--accent-strong)}
+.tfl .n{width:16px;height:16px;border-radius:50%;background:var(--primary);color:var(--on-primary,#fff);font:700 10px/16px var(--font);text-align:center}
+.tfbox .tf-in{min-height:26px;background:none;box-shadow:none!important;padding:0;border-radius:0;font-size:17px;text-overflow:ellipsis}
+.tfbox .stay{background:var(--primary-soft)}
+.swapcirc{flex:none;width:40px;height:40px;border-radius:50%;border:2px solid var(--text);background:var(--surface);color:var(--text);display:grid;place-items:center;padding:0;cursor:pointer;box-shadow:0 2px 6px rgba(15,23,42,.12)}
+.swapcirc svg{width:20px;height:20px}
+.addstopbar{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;margin-top:8px;border:0;border-radius:14px;background:var(--primary-soft);color:var(--primary);font:700 16px var(--font);cursor:pointer}
+.addstopbar svg{width:20px;height:20px;stroke-width:2.6}
+.addstopbar:disabled{color:var(--text2);background:var(--surface2);cursor:default}
+.suggest{margin:8px 0 0 0}
+.rb svg.rbi{width:15px;height:15px;stroke-width:2.4;flex:none}
+.rb.big svg.rbi{width:19px;height:19px}
+.rb .rbw{font-family:var(--font);font-weight:700}
+.leg .lgl{font:700 13px var(--font);color:var(--text)}
+.leg .sep{width:14px;height:14px;color:var(--text2);margin-right:2px}
+.sg .rb{height:26px;font-size:13px}
+.leg.walk .lgl{color:var(--text2);font-weight:600}
+.addstop{border:1.5px dashed var(--primary);border-radius:12px;padding:0 14px 0 8px;margin-top:10px;min-height:42px;background:var(--primary-soft)}
+.addstop .plus{width:24px;height:24px;border-radius:50%;background:var(--primary);color:var(--on-primary,#fff);display:grid;place-items:center;flex:none}
+.addstop .plus svg{width:16px;height:16px;stroke-width:2.8}
+.addstop:disabled{border-color:var(--border);background:none}
+.addstop:disabled .plus{background:var(--text2)}
+.tf-ic.lineic{position:relative}
+.insstop{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:24px;height:24px;border-radius:50%;border:2px solid var(--primary);background:var(--surface);color:var(--primary);display:grid;place-items:center;padding:0;cursor:pointer;z-index:2}
+.insstop svg{width:14px;height:14px;stroke-width:3;color:var(--primary)}
+.swapbtn{display:flex;flex-direction:column;align-items:center;gap:1px;border:0;background:var(--surface2);box-shadow:inset 0 0 0 1px var(--border);border-radius:12px;color:var(--text);font:700 11px var(--font);padding:6px 6px 5px;min-width:52px;cursor:pointer}
+.swapbtn svg{width:22px;height:22px}
+.wcol.wide{width:150px}
+.wcol.wide .witem{font:600 17px var(--font)}
+.wcol.wide .witem.on{transform:none}
+.wcol.narrow{width:58px}
+.wsum{margin:0 0 2px;font:700 15px var(--font);color:var(--primary);display:flex;align-items:center;gap:6px}
+.wsum svg{width:18px;height:18px}
+.ddsec .dtl{font-weight:500;text-transform:none;letter-spacing:0}
+.mapstyles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 2px}
+.mapstyles button{display:flex;flex-direction:column;align-items:center;gap:6px;border:0;border-radius:14px;padding:10px 6px;background:var(--surface2);box-shadow:inset 0 0 0 1px var(--border);color:var(--text);font:600 14px var(--font);cursor:pointer}
+.mapstyles button.sel{box-shadow:inset 0 0 0 2px var(--primary);background:var(--primary-soft)}
+.mapstyles .mapsw{width:56px;height:40px}
+.cardrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left}
+.cardrow .rdo{width:22px;height:22px;border-radius:50%;border:2px solid var(--text2);flex:none;display:grid;place-items:center}
+.cardrow.sel .rdo{border-color:var(--primary)}
+.cardrow.sel .rdo::after{content:"";width:11px;height:11px;border-radius:50%;background:var(--primary)}
+.paychange{color:var(--primary);font-weight:700;font-size:15px;margin-right:2px}
 </style>
 </head>
 <body>
@@ -1442,7 +1495,7 @@ textarea{resize:none}
       <ul>
         <li>Tap the <b>RocWay</b> icon on the home screen to launch the app.</li>
         <li>Tap the bar at the bottom of the phone to return to the iPhone home screen.</li>
-        <li>On the map: drag to pan, scroll or pinch to zoom, or use <b>+ / −</b>. Zoom out to see Henrietta and Rochester.</li><li>Drag the <b>Where to?</b> panel up to expand it.</li><li>Try <b>Trip → Multi-stop</b>, the <b>Saved</b> filter, a stop's bell, the <b>Monthly RTS Pass</b>, and <b>Menu → Swap Theme</b>.</li>
+        <li>On the map: drag to pan, scroll or pinch to zoom, or use <b>+ / −</b>. Zoom out to see Henrietta and Rochester.</li><li>Drag the <b>Where to?</b> panel up to expand it.</li><li>Try <b>Trip → + Add a stop</b>, the <b>Saved</b> filter, a stop's bell, the <b>Monthly RTS Pass</b>, and <b>Menu → Swap Theme</b>.</li>
       </ul>
     </div>
     <p class="now" id="nowView">Screen: iPhone home</p>
@@ -1601,7 +1654,7 @@ const ROUTES = [
   {n:7,name:'Lake Ave',side:'west',freq:15},{n:8,name:'Lyell Ave',side:'west',freq:20},{n:9,name:'Chili Ave',side:'west',freq:30},{n:10,name:'Dewey Ave',side:'west',freq:20}
 ];
 const R = n => ROUTES.find(r => r.n === n);
-const rb = (n, big) => { const r = R(n); return `<span class="rb ${r && r.side==='east'?'east':''} ${big?'big':''}" aria-label="Route ${n}">${n}</span>`; };
+const rb = (n, big, word) => { const r = R(n); return `<span class="rb ${r && r.side==='east'?'east':''} ${big?'big':''}" aria-label="Bus route ${n}">${I('bus','rbi')}${word?`<span class="rbw">Bus ${n}</span>`:n}</span>`; };
 const STOPS = [
   {id:'s1',name:'RIT Gleason Circle',num:7201,ll:[43.08308,-77.67599],arr:[{r:1,m:4,last:'Jefferson Rd & Hylan Dr',mi:0.9,stops:3},{r:3,m:9,last:'Marketplace Mall',mi:1.7,stops:6},{r:1,m:19,last:'W Henrietta Rd & Calkins Rd',mi:3.1,stops:11}]},
   {id:'s2',name:'Lomb Memorial Dr · Polisseni Center',num:7214,ll:[43.08257,-77.67460],arr:[{r:2,m:6,last:'John St & Jefferson Rd',mi:0.6,stops:2},{r:4,m:12,last:'E River Rd & Crittenden Rd',mi:2.0,stops:7}]},
@@ -1622,7 +1675,9 @@ const TPL = {
 };
 const roundUp = (d, step=30) => { const t = new Date(d); t.setSeconds(0,0); const m = t.getMinutes(); return addMin(t, (step - m % step) % step); };
 const dayLbl = d => { const n = new Date(), a = new Date(n.getFullYear(),n.getMonth(),n.getDate()), b = new Date(d.getFullYear(),d.getMonth(),d.getDate()); const k = Math.round((b-a)/86400000); return k===0?'Today':k===1?'Tomorrow':d.toLocaleDateString([], {weekday:'long'}); };
-const fmtWhen = d => fmt(d);
+const fmtWhen = d => { const n = new Date(); return (d.getFullYear()===n.getFullYear() && d.getMonth()===n.getMonth() && d.getDate()===n.getDate()) ? fmt(d) : d.toLocaleDateString([], {weekday:'short'}) + ' ' + fmt(d); };
+const fullWhen = d => { const k = Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate()) - new Date(new Date().getFullYear(),new Date().getMonth(),new Date().getDate()))/86400000);
+  return (k===0 ? 'Today, ' : k===1 ? 'Tomorrow, ' : '') + d.toLocaleDateString([], {weekday:'short', month:'short', day:'numeric'}) + ' · ' + fmt(d); };
 const slots = (start, n=48) => { const s = roundUp(start); return Array.from({length:n}, (_,i) => addMin(s, i*30)); };
 const DD = {
   opts:{label:'Trip options',icon:'sliders',type:'custom'},
@@ -1652,7 +1707,7 @@ const S = {
   saved:new Map(), tripBells:new Set(), stopBells:new Set(), routeBells:new Set(), favRoutes:new Set([1,3]), alerted:new Set(), alertCool:{},
   hs:{mode:'browse', q:'', place:null, savedView:false}, recents:['Wegmans · Calkins Rd','Marketplace Mall','University of Rochester','The Strong National Museum of Play'], savedPlaces:new Set(), ddHost:'trip',
   routeFilter:'all', routeQ:'', walletTab:'passes', curTrip:null, curRoute:1, ddOpen:null, page:null,
-  settingsOpen:{account:true}, sheet:'c', unread:2, notifSet:{trip:true, arrival:true, service:true, lock:true},
+  settingsOpen:{account:true}, cards:[{id:'visa',brand:'Visa',last:'4417',exp:'08/29'},{id:'mc',brand:'Mastercard',last:'2208',exp:'03/28'}], card:'visa', fare:'single', sheet:'c', unread:2, notifSet:{trip:true, arrival:true, service:true, lock:true},
   tickets:[
     {id:'t1',kind:'bus',title:'Bus 1 · St. Paul',time:'Today · valid 2 hrs after activation',seat:'Single ride · $1.00',seed:11},
     {id:'t2',kind:'train',title:'Train · Rochester → New York',time:'Sat · 2:15 PM – 9:40 PM',seat:'Seat A4 · Car 7',seed:23},
@@ -1871,8 +1926,8 @@ function loop(t){
 requestAnimationFrame(loop);
 
 /* ================= Navigation ================= */
-const TITLES = {home:'',trip:'Trip Planner',routes:'Routes',nearby:'Nearby Stops',wallet:'Wallet',tripDetail:'Trip Details',routeDetail:'Route',notifications:'Notifications',theme:'Swap Theme',settings:'Settings',help:'Help & Feedback',page:''};
-const TABS = [['trip','Trip','trip'],['routes','Routes','bus'],['nearby','Nearby','pin'],['wallet','Wallet','wallet']];
+const TITLES = {home:'',trip:'Trip Planner',routes:'Routes',nearby:'Nearby Stops',wallet:'Passes',tripDetail:'Trip Details',routeDetail:'Route',notifications:'Notifications',theme:'Swap Theme',settings:'Settings',help:'Help & Feedback',page:''};
+const TABS = [['home','Home','home'],['trip','Trip','trip'],['routes','Routes','bus'],['nearby','Nearby','pin'],['wallet','Passes','ticket']];
 const PAGES = {editProfile:'Edit Profile',changePassword:'Change Password',payment:'Payment Methods',myProfile:'My Profile',region:'Region',terms:'Terms of Service',privacy:'Privacy Policy',attributions:'Attributions'};
 const cur = () => S.stack.length ? S.stack[S.stack.length-1] : S.tab;
 function show(anim){ S.mapFull = null; requestAnimationFrame(mapFullSync);
@@ -1880,7 +1935,7 @@ function show(anim){ S.mapFull = null; requestAnimationFrame(mapFullSync);
   document.querySelectorAll('#views .view').forEach(s => s.classList.toggle('on', s.id === 'v-'+v));
   const el = $('#v-'+v); if (anim){ el.classList.remove('anim'); void el.offsetWidth; el.classList.add('anim'); }
   const isHome = v === 'home';
-  app.classList.toggle('stacked', !isHome); app.classList.toggle('home-mode', isHome);
+  app.classList.toggle('stacked', !isHome); app.classList.toggle('home-mode', isHome); app.classList.toggle('hasback', S.stack.length > 0); app.classList.toggle('backok', S.stack.length > 0); document.querySelector('.back').setAttribute('aria-label', v==='routeDetail' ? 'Back to Routes' : v==='tripDetail' ? 'Back to Trip Planner' : 'Back');
   $('#hdrTitle').innerHTML = isHome ? TITLE_HOME : v==='routeDetail' ? `Route ${S.curRoute} · ${R(S.curRoute).name}` : v==='page' ? PAGES[S.page] : TITLES[v];
   document.querySelectorAll('.tab').forEach(t => { const on = (!S.stack.length && t.dataset.t === S.tab) || (v === 'tripDetail' && t.dataset.t === 'trip') || (v === 'routeDetail' && t.dataset.t === 'routes'); t.classList.toggle('on', on); t.setAttribute('aria-current', on ? 'page' : 'false'); });
   $('#dock2').classList.toggle('hide', !( ['routes','nearby','wallet'].includes(v) ));
@@ -2162,34 +2217,67 @@ function wheelSheet(title, date, onDone){
   });
   $('#wheelDone').onclick = () => { const [hi, mi, ai] = cols.map(mark); let hr = H[hi] % 12; if (ai===1) hr += 12; const d = new Date(); d.setHours(hr, M[mi], 0, 0); onDone(d); };
 }
+
+/* Date + time wheel (day of week shown on every date) */
+function dateTimeSheet(title, date, onDone){
+  const today = new Date(); today.setHours(0,0,0,0);
+  const DAYS = Array.from({length:21}, (_,i) => { const d = new Date(today); d.setDate(d.getDate()+i); return d; });
+  const dLbl = (d,i) => (i===0 ? 'Today · ' : i===1 ? 'Tmrw · ' : '') + d.toLocaleDateString([], i<2 ? {weekday:'short'} : {weekday:'short', month:'short', day:'numeric'});
+  const H = Array.from({length:12}, (_,i) => i+1), M = Array.from({length:12}, (_,i) => i*5), AP = ['AM','PM'];
+  const d0 = new Date(date); d0.setHours(0,0,0,0);
+  const h = date.getHours(), m = date.getMinutes();
+  const sel = {day:clamp(Math.round((d0 - today)/86400000), 0, DAYS.length-1), h:(h%12||12)-1, m:Math.round(m/5)%12, ap:h>=12?1:0};
+  const col = (k, items, fmtI, cls='') => `<div class="wcol ${cls}" data-col="${k}" tabindex="0" role="listbox" aria-label="${{day:'Day',h:'Hour',m:'Minute',ap:'AM or PM'}[k]}">${items.map((v,i) => `<div class="witem" data-i="${i}" role="option">${fmtI(v,i)}</div>`).join('')}</div>`;
+  sheet(`<div class="sh"><span class="h2">${title}</span><button class="iconbtn" data-a="closeSheet" aria-label="Close">${I('x')}</button></div>
+    <div class="wsum" id="wSum" aria-live="polite"></div>
+    <div class="wheel"><div class="wband" aria-hidden="true"></div>${col('day', DAYS, dLbl, 'wide')}${col('h', H, v => v, 'narrow')}<div class="wsep" aria-hidden="true">:</div>${col('m', M, v => String(v).padStart(2,'0'), 'narrow')}${col('ap', AP, v => v, 'narrow')}</div>
+    <button class="btn btn-primary full" style="margin-top:16px" id="wheelDone">Done</button>`);
+  const cols = [...document.querySelectorAll('#sheet .wcol')];
+  const mark = c => { const idx = clamp(Math.round(c.scrollTop / W_ROW), 0, c.children.length-1); [...c.children].forEach((it,i) => { it.classList.toggle('on', i===idx); it.setAttribute('aria-selected', i===idx); }); return idx; };
+  const build = () => { const [di, hi, mi, ai] = cols.map(mark); let hr = H[hi] % 12; if (ai===1) hr += 12; const d = new Date(DAYS[di]); d.setHours(hr, M[mi], 0, 0); return d; };
+  const sum = () => { const d = build(); $('#wSum').innerHTML = `${I('calendar')}${d.toLocaleDateString([], {weekday:'long', month:'long', day:'numeric'})} · ${fmt(d)}`; };
+  cols.forEach(c => {
+    c.scrollTop = sel[c.dataset.col] * W_ROW; mark(c);
+    let t; c.addEventListener('scroll', () => { mark(c); sum(); clearTimeout(t); t = setTimeout(() => c.scrollTo({top:Math.round(c.scrollTop/W_ROW)*W_ROW, behavior:'smooth'}), 90); });
+    c.addEventListener('click', e => { const it = e.target.closest('.witem'); if (it && !c._dragged){ c.scrollTo({top:+it.dataset.i*W_ROW, behavior:'smooth'}); } });
+    c.addEventListener('keydown', e => { if (e.key==='ArrowUp'||e.key==='ArrowDown'){ e.preventDefault(); c.scrollTo({top:(mark(c)+(e.key==='ArrowDown'?1:-1))*W_ROW, behavior:'smooth'}); } });
+    let d = null;
+    c.addEventListener('pointerdown', e => { if (e.pointerType!=='mouse') return; d = {y:e.clientY, top:c.scrollTop}; c._dragged = false; c.setPointerCapture(e.pointerId); c.style.scrollSnapType = 'none'; });
+    c.addEventListener('pointermove', e => { if (!d) return; const k = screen.getBoundingClientRect().width/402, dy = (e.clientY - d.y)/k; if (Math.abs(dy) > 3) c._dragged = true; c.scrollTop = d.top - dy; });
+    c.addEventListener('pointerup', () => { if (!d) return; d = null; c.style.scrollSnapType = ''; c.scrollTo({top:Math.round(c.scrollTop/W_ROW)*W_ROW, behavior:'smooth'}); setTimeout(() => c._dragged = false, 50); });
+  });
+  sum();
+  $('#wheelDone').onclick = () => onDone(build());
+}
 function timePicker(kind){
   const cur = kind==='ret' ? S.retD : S.F.timeD;
   const title = kind==='ret' ? 'Head back at' : S.F.when==='arrive' ? 'Arrive by' : 'Depart at';
-  wheelSheet(title, cur, d => {
-    if (kind==='ret'){ const min = addMin(outboundArrival(), 15); while (d < min) d = addMin(d, 1440); S.retD = d; }   // next time that clock time comes around
-    else { while (d < addMin(new Date(), -1)) d = addMin(d, 1440); S.F.timeD = d; }
-    closeSheet(); kind==='ret' ? renderTrip() : ddRender(); });
+  dateTimeSheet(title, cur, d => {
+    if (kind==='ret'){ const min = addMin(outboundArrival(), 15); if (d < min){ d = roundUp(min, 5); toast('Head-back time moved to after you arrive','info'); } S.retD = d; }
+    else { if (d < addMin(new Date(), -1)){ d = roundUp(new Date(), 5); toast('That time has passed. Using the next available time.','info'); } S.F.timeD = d; }
+    closeSheet(); if (kind==='ret') renderTrip(); });
 }
 const legIcon = l => l.m==='bus' ? rb(l.r) : l.m==='shuttle' ? `${I('bus')}<span>RIT</span>` : I({walk:'walk',train:'train',bike:'bike',car:'car',scooter:'scooter'}[l.m]);
+const LEG_WORD = {walk:'Walk', shuttle:'RIT Shuttle', train:'Train', bike:'Bike', car:'Ride', scooter:'Scooter'};
+const legChip = l => l.m==='bus' ? rb(l.r, false, true) : l.m==='walk' ? `${I('walk')}<span class="lgl">${l.min} min</span>` : `${l.m==='shuttle'?I('bus'):I({train:'train',bike:'bike',car:'car',scooter:'scooter'}[l.m])}<span class="lgl">${LEG_WORD[l.m]}</span>`;
 function renderTrip(){
   if (S.tt==='round') ensureRet();
   const F = S.F, names = points(); const results = F.saved ? [...S.saved.values()].map(resultsFor).filter(Boolean) : buildResults();
   const field = (id, val, ph, label) => `<label class="sr" for="${id}">${label}</label><input class="tf-in" id="${id}" value="${esc(val)}" placeholder="${ph}" autocomplete="off" data-field="${id}">`;
-  const line = `<div class="tf-row"><span class="tf-ic"><span class="line"></span></span></div>`;
-  let rows = `<div class="tf-row">${'<span class="tf-ic"><span class="o"></span></span>'}${field('fromIn', S.from, 'Starting point', 'From')}</div>`;
-  if (S.tt==='multi') S.stops.forEach((s,i) => { rows += line + `<div class="tf-row" style="margin-top:-14px"><span class="tf-ic"><span class="num">${i+1}</span></span>${field('stop'+i, s.name, 'Add a stop', 'Stop '+(i+1))}
-      <button class="stay" data-a="stay" data-i="${i}" aria-label="Time at stop ${i+1}: ${s.stay} minutes">${Is('hourglass',12)} ${s.stay}m</button>
-      <button class="mini" data-a="rmStop" data-i="${i}" aria-label="Remove stop ${i+1}">${I('x')}</button></div>`; });
-  rows += line + `<div class="tf-row" style="margin-top:-14px"><span class="tf-ic">${I('pin')}</span>${field('toIn', S.to, 'Search a place or address', 'To')}</div>`;
+  const box = (lbl, id, val, ph, extra='') => `<div class="tfbox"><label class="tfmain" for="${id}"><span class="tfl">${lbl}</span><input class="tf-in" id="${id}" value="${esc(val)}" placeholder="${ph}" autocomplete="off" data-field="${id}"></label>${extra}</div>`;
+  let rows = box(`<span class="dot"></span>From`, 'fromIn', S.from, 'Starting point');
+  if (S.tt==='multi') S.stops.forEach((s,i) => { rows += box(`<span class="n">${i+1}</span>Stop ${i+1}`, 'stop'+i, s.name, 'Where do you want to stop?',
+      `<button class="stay" data-a="stay" data-i="${i}" aria-label="Time at stop ${i+1}: ${s.stay} minutes. Tap to change">${Is('hourglass',12)} Stay ${s.stay}m</button><button class="mini" data-a="rmStop" data-i="${i}" aria-label="Remove stop ${i+1}">${I('x')}</button>`); });
+  rows += box(`${I('pin')}To`, 'toIn', S.to, 'Search a place or address');
   const vt = $('#v-trip');
   if (!vt.dataset.built){ vt.dataset.built = 1; vt.innerHTML = `<div class="pad tpmapwrap"><div class="minimap nbmap"><div class="mapwrap" id="tpMap"></div><button class="mapexp" data-a="mapExpand" data-m="tp" aria-label="Expand map" aria-pressed="false">${I('expand')}</button><div class="nbctl"><button data-a="mapZoom" data-m="tp" data-d="1" aria-label="Zoom in">${I('plus')}</button><button data-a="mapZoom" data-m="tp" data-d="-1" aria-label="Zoom out">${I('minus')}</button><button data-a="tpRecenter" aria-label="Show the whole trip">${I('nav')}</button></div></div></div><div id="tripBody"></div>`; }
   $('#tripBody').innerHTML = `
    <div class="card tripform">
-     <div style="display:flex;gap:6px;align-items:center"><div class="seg sm" style="flex:1;min-width:0" role="tablist" aria-label="Trip type">${[['one','One-way'],['round','Round trip'],['multi','Multi-stop']].map(([k,l]) => `<button role="tab" aria-selected="${S.tt===k}" class="${S.tt===k?'on':''}" data-a="tripType" data-k="${k}">${l}</button>`).join('')}</div>
+     <div style="display:flex;gap:6px;align-items:center"><div class="seg sm" style="flex:1;min-width:0" role="tablist" aria-label="Trip type">${[['one','Trip & stops'],['round','Round trip']].map(([k,l]) => { const on = S.tt===k || (k==='one' && S.tt==='multi'); return `<button role="tab" aria-selected="${on}" class="${on?'on':''}" data-a="tripType" data-k="${k}">${l}</button>`; }).join('')}</div>
        ${(() => { const fs = buildResults(true).some(x => S.saved.has(x.key)); return `<button class="iconbtn formheart ${fs?'saved':''}" data-a="saveForm" aria-pressed="${fs}" aria-label="${fs?'Remove this trip from':'Save this trip to'} saved trips">${fs?I('heart').replace('fill="none"','fill="currentColor"'):I('heart')}</button>`; })()}</div>
-     <div style="display:flex;gap:6px;align-items:center;margin-top:12px"><div style="flex:1;min-width:0">${rows}</div>
-       <button class="iconbtn" data-a="swapTrip" aria-label="${S.tt==='multi'?'Reverse stop order':'Swap start and destination'}">${I('swap')}</button></div>
-     ${S.tt==='multi' ? `<button class="addstop" data-a="addStop" ${S.stops.length>=3?'disabled':''}>${I('plus')}${S.stops.length>=3?'Up to 3 stops':'Add stop'}</button>` : ''}
+     <div class="tfwrap"><div class="tfstack">${rows}</div>
+       <button class="swapcirc" data-a="swapTrip" title="${S.tt==='multi'?'Reverse the order':'Swap From and To'}" aria-label="${S.tt==='multi'?'Reverse stop order':'Swap start and destination'}">${I('swap')}</button></div>
+     ${S.tt!=='round' ? `<button class="addstopbar" data-a="addStop" ${S.stops.length>=3?'disabled':''}>${I('plus')}${S.stops.length>=3?'Up to 3 stops':S.stops.length?'Add another stop':'Add a stop'}</button>` : ''}
      ${S.tt==='round' ? `<button class="retbtn" data-a="pickTime" data-k="ret">${I('roundtrip')}<span class="grow"><span class="cap">Head back</span><b>${fmtWhen(S.retD)}</b></span>${I('chevR','chev')}</button>` : ''}
      <div class="suggest list" id="suggest"></div>
    </div>
@@ -2205,12 +2293,12 @@ function renderTrip(){
 function tripCard(r, i, savedMode){
   const {dep, arr} = resTimes(r), on = S.tripBells.has(r.key), sv = S.saved.has(r.key), round = S.tt==='round' && r.segs.length===2 && !savedMode, multi = r.segs.length > 1 && !round;
   const dur = m => m>=60 ? Math.floor(m/60)+' hr '+(m%60 ? (m%60)+' min' : '') : m+' min';
-  const legsRow = g => `<div class="legs">${g.legs.map(l => `<span class="leg">${legIcon(l)}${l.m==='walk'?`<b>${l.min}</b>`:''}</span>`).join(I('chevR','sep'))}</div>`;
+  const legsRow = g => `<div class="legs">${g.legs.map((l,j) => `<span class="leg ${l.m==='walk'?'walk':''}">${j?I('chevR','sep'):''}${legChip(l)}</span>`).join('')}</div>`;
   let body;
   if (round){ const back = addMin(dep, r.segs[0].dur + r.dwells[0]);
     body = `<div class="rt"><span class="rtl">Go</span><span class="mono">${fmt(dep)} → ${fmt(addMin(dep, r.segs[0].dur))}</span>${legsRow(r.segs[0])}</div>
             <div class="rt"><span class="rtl">Back</span><span class="mono">${fmt(back)} → ${fmt(addMin(back, r.segs[1].dur))}</span>${legsRow(r.segs[1])}</div>`; }
-  else if (multi) body = `<div class="seglist">${r.segs.map((g,j) => `<div class="sg"><b>${j+1}</b><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(short(g.from))} → ${esc(short(g.to))}</span><b>${g.dur}m</b></div>`).join('')}</div>`;
+  else if (multi) body = `<div class="seglist">${r.segs.map((g,j) => { const bl = g.legs.find(l => l.m==='bus'), other = !bl && g.legs.find(l => l.m!=='walk'); return `<div class="sg"><b>${j+1}</b><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(short(g.from))} → ${esc(short(g.to))}</span><span class="leg" style="margin-right:6px">${bl ? rb(bl.r, false, true) : other ? legChip(other) : legChip(g.legs[0])}</span><b>${g.dur}m</b></div>`; }).join('')}</div>`;
   else body = legsRow(r.segs[0]);
   return `<div class="card trip" role="button" tabindex="0" data-a="${savedMode?'openSaved':'openTrip'}" data-key="${esc(r.key)}">
     <div class="top"><div><div class="dur">${dur(round ? r.travel : r.total)}${round?'<span class="cap" style="font-weight:600"> travel</span>':''}</div>${round?'':`<div class="times">${fmt(dep)} – ${fmt(arr)}</div>`}${savedMode?`<div class="cap">${esc(short(r.pts[0]))} → ${esc(short(r.pts[r.pts.length-1]))}</div>`:''}</div>
@@ -2246,7 +2334,7 @@ function openDD(k, keep){
   if (k==='opts'){
     const seg = (a, cur, opts) => `<div class="seg sm" style="margin:4px 8px 6px">${opts.map(([v,l]) => `<button class="${cur===v?'on':''}" data-a="${a}" data-v="${v}">${l}</button>`).join('')}</div>`;
     body = `<div class="ddsec">When</div>${seg('optWhen', F.when, [['now','Now'],['depart','Depart at'],['arrive','Arrive by']])}
-      ${F.when!=='now'?`<button class="retbtn" style="margin:0 8px 4px;width:calc(100% - 16px)" data-a="pickTime" data-k="when">${I('clock')}<span class="grow"><b>${fmtWhen(F.timeD)}</b></span>${I('chevR','chev')}</button>`:''}
+      ${F.when!=='now'?`<button class="retbtn" style="margin:0 8px 4px;width:calc(100% - 16px)" data-a="pickTime" data-k="when" aria-label="Change date and time">${I('calendar')}<span class="grow"><span class="cap">Date &amp; time</span><b>${fullWhen(F.timeD)}</b></span>${I('chevR','chev')}</button>`:''}
       <div class="ddsec">Riders</div>
       <div class="stepper"><button data-a="pax" data-v="-1" aria-label="Fewer riders">${I('minus')}</button><b aria-live="polite">${F.pax}</b><button data-a="pax" data-v="1" aria-label="More riders">${I('plus')}</button></div>
       <div class="ddsec">Getting to the stop</div>${seg('optConn', F.connect, [['walk','Walk'],['bike','Bike'],['drive','Drive']])}
@@ -2284,7 +2372,7 @@ addEventListener('keydown', e => { if (e.key==='Escape' && S.mapFull && !documen
 /* ---------- Line header bar (Trip Details + Route pages) ---------- */
 function lineBar(n){ const r = R(n); if (!r) return ''; const east = r.side==='east';
   return `<div class="rhead ${east?'east':''}" style="--rc:${east?'var(--route-east)':'var(--route-west)'}">
-     <div class="row" style="gap:12px"><span class="rb big" style="background:#fff;color:#0B0C10;${east?'border-radius:21px':''}">${r.n}</span><div><div class="h2">${r.name}</div><div class="small" style="opacity:.92">${east?'East':'West'} side · every ${r.freq} min · 2 buses live</div></div></div></div>`; }
+     <div class="row" style="gap:12px"><span class="rb big" style="background:#fff;color:#0B0C10;${east?'border-radius:21px':''}" aria-label="Bus route ${r.n}">${I('bus','rbi')}${r.n}</span><div><div class="h2">Bus ${r.n} · ${r.name}</div><div class="small" style="opacity:.92">${east?'East':'West'} side · every ${r.freq} min · 2 buses live</div></div></div></div>`; }
 /* ---------- Trip detail ---------- */
 const DEP_TO = 'RTS Transit Center, 60 St Paul St';
 function depRes(key){   // key = dep|route|busTimeMs — a single bus picked from the "Departing · RIT Gleason Circle" board
@@ -2400,13 +2488,15 @@ function dateWheelSheet(title, date, onDone){
   const col = (k, items) => `<div class="wcol" data-col="${k}" tabindex="0" role="listbox" aria-label="${{mo:'Month',d:'Day',y:'Year'}[k]}">${items.map((v,i) => `<div class="witem" data-i="${i}" role="option">${v}</div>`).join('')}</div>`;
   sheet(`<div class="sh"><span class="h2">${title}</span><button class="iconbtn" data-a="closeSheet" aria-label="Close">${I('x')}</button></div>
     <p class="small muted" style="margin:0 0 4px">See the full timetable for any day to plan ahead.</p>
+    <div class="wsum" id="wSum" aria-live="polite"></div>
     <div class="wheel"><div class="wband" aria-hidden="true"></div>${col('mo', MO)}${col('d', D)}${col('y', Y)}</div>
     <div class="row" style="gap:8px;margin-top:16px"><button class="btn btn-secondary" style="flex:1" id="dateToday">Today</button><button class="btn btn-primary" style="flex:2" id="dateDone">Done</button></div>`);
   const cols = [...document.querySelectorAll('#sheet .wcol')];
   const mark = c => { const idx = clamp(Math.round(c.scrollTop / W_ROW), 0, c.children.length-1); [...c.children].forEach((it,i) => { it.classList.toggle('on', i===idx); it.setAttribute('aria-selected', i===idx); }); return idx; };
+  const sum = () => { const [mi, di, yi] = cols.map(mark); const y = Y[yi], last = new Date(y, mi+1, 0).getDate(), dd = new Date(y, mi, Math.min(D[di], last)); $('#wSum').innerHTML = `${I('calendar')}${dd.toLocaleDateString([], {weekday:'long', month:'long', day:'numeric', year:'numeric'})}`; };
   cols.forEach(c => {
     c.scrollTop = sel[c.dataset.col] * W_ROW; mark(c);
-    let t; c.addEventListener('scroll', () => { mark(c); clearTimeout(t); t = setTimeout(() => c.scrollTo({top:Math.round(c.scrollTop/W_ROW)*W_ROW, behavior:'smooth'}), 90); });
+    let t; c.addEventListener('scroll', () => { mark(c); sum(); clearTimeout(t); t = setTimeout(() => c.scrollTo({top:Math.round(c.scrollTop/W_ROW)*W_ROW, behavior:'smooth'}), 90); });
     c.addEventListener('click', e => { const it = e.target.closest('.witem'); if (it && !c._dragged) c.scrollTo({top:+it.dataset.i*W_ROW, behavior:'smooth'}); });
     c.addEventListener('keydown', e => { if (e.key==='ArrowUp'||e.key==='ArrowDown'){ e.preventDefault(); c.scrollTo({top:(mark(c)+(e.key==='ArrowDown'?1:-1))*W_ROW, behavior:'smooth'}); } });
     let d = null;
@@ -2414,26 +2504,35 @@ function dateWheelSheet(title, date, onDone){
     c.addEventListener('pointermove', e => { if (!d) return; const k = screen.getBoundingClientRect().width/402, dy = (e.clientY - d.y)/k; if (Math.abs(dy) > 3) c._dragged = true; c.scrollTop = d.top - dy; });
     c.addEventListener('pointerup', () => { if (!d) return; d = null; c.style.scrollSnapType = ''; c.scrollTo({top:Math.round(c.scrollTop/W_ROW)*W_ROW, behavior:'smooth'}); setTimeout(() => c._dragged = false, 50); });
   });
+  sum();
   $('#dateToday').onclick = () => onDone(dayStart(new Date()));
   $('#dateDone').onclick = () => { const [mi, di, yi] = cols.map(mark); const y = Y[yi], last = new Date(y, mi+1, 0).getDate(); onDone(new Date(y, mi, Math.min(D[di], last))); };
 }
 function buySheet(step){
   const r = findRes(S.curTrip), pax = S.F.pax;
   if (step==='done'){
-    sheet(`<div class="success"><div class="ck">${I('check')}</div><div class="h2" style="margin-top:12px">Ticket${pax>1?'s':''} ready</div><p class="small muted" style="margin:6px 0 16px">Added to your Wallet. Show the QR code to the driver when you board.</p>
+    sheet(`<div class="success"><div class="ck">${I('check')}</div><div class="h2" style="margin-top:12px">Ticket${pax>1?'s':''} ready</div><p class="small muted" style="margin:6px 0 16px">Paid with ${cardName(curCard())}. Added to Passes → Tickets. Show the QR code to the driver when you board.</p>
       <button class="btn btn-primary full" data-a="viewTicket">${I('qr')}View ticket</button><button class="btn btn-ghost full" data-a="closeSheet" style="margin-top:6px">Done</button></div>`); return;
   }
   const fares = [['single','Single ride','Valid 2 hours with transfers',1],['day','Day pass','Unlimited rides until 3 AM',3],['reduced','Reduced fare','Seniors, Medicare, disabilities',.5]];
   sheet(`<div class="sh"><span class="h2">Purchase ticket${pax>1?'s':''}</span><button class="iconbtn" data-a="closeSheet" aria-label="Close">${I('x')}</button></div>
     <p class="small muted" style="margin:0 0 12px">${r.segs.length>1?r.segs.length+' legs · ':''}${pax} rider${pax>1?'s':''} · transfers included for 2 hours</p>
-    <div class="list" role="radiogroup" aria-label="Fare type">${fares.map(([k,a,b,p],i) =>
-      `<button class="li" role="radio" aria-checked="${i===0}" data-a="fare" data-k="${k}" data-p="${p}"><span class="opt ${i===0?'sel':''}" style="width:auto;padding:0;min-height:0"><span class="bx rd">${I('check')}</span></span><span class="grow"><b>${a}</b><div class="cap">${b}</div></span><b class="mono">$${(p*pax*(k==='day'?1:r.segs.length)).toFixed(2)}</b></button>`).join('')}</div>
+    <div class="list" role="radiogroup" aria-label="Fare type">${fares.map(([k,a,b,p]) => { const on = (S.fare||'single')===k;
+      return `<button class="li" role="radio" aria-checked="${on}" data-a="fare" data-k="${k}" data-p="${p}"><span class="opt ${on?'sel':''}" style="width:auto;padding:0;min-height:0"><span class="bx rd">${I('check')}</span></span><span class="grow"><b>${a}</b><div class="cap">${b}</div></span><b class="mono">$${(p*pax*(k==='day'?1:r.segs.length)).toFixed(2)}</b></button>`; }).join('')}</div>
     <div class="sect">Pay with</div>
-    <div class="list"><button class="li" data-a="page" data-p="payment"><span class="lic">${I('card')}</span><span class="grow">Visa •••• 4417</span>${I('chevR','chev')}</button></div>
-    <button class="btn btn-primary full" data-a="pay" style="margin-top:16px" id="payBtn">${I('lock')}Pay <span id="payAmt">$${(1*pax*r.segs.length).toFixed(2)}</span></button>
+    <div class="list"><button class="li" data-a="payWith" aria-label="Pay with ${cardName(curCard())}. Change card"><span class="lic">${I('card')}</span><span class="grow">${cardName(curCard())}</span><span class="paychange">Change</span>${I('chevR','chev')}</button></div>
+    <button class="btn btn-primary full" data-a="pay" style="margin-top:16px" id="payBtn">${I('lock')}Pay <span id="payAmt">$${(({single:1,day:3,reduced:.5}[S.fare||'single'])*pax*((S.fare||'single')==='day'?1:r.segs.length)).toFixed(2)}</span></button>
     <p class="cap" style="text-align:center;margin:10px 0 0">Sample fares for prototype purposes.</p>`);
 }
 
+const cardName = c => `${c.brand} •••• ${c.last}`;
+const curCard = () => S.cards.find(c => c.id===S.card);
+function cardPicker(){
+  sheet(`<div class="sh"><span class="h2">Pay with</span><button class="iconbtn" data-a="backToBuy" aria-label="Back to purchase">${I('x')}</button></div>
+    <p class="small muted" style="margin:0 0 10px">Pick a card. It becomes your default for future tickets too.</p>
+    <div class="list" role="radiogroup" aria-label="Payment card">${S.cards.map(c => `<button class="li cardrow ${S.card===c.id?'sel':''}" role="radio" aria-checked="${S.card===c.id}" data-a="pickCard" data-id="${c.id}"><span class="rdo"></span><span class="lic">${I('card')}</span><span class="grow"><b>${cardName(c)}</b><div class="cap">Expires ${c.exp}${S.card===c.id?' · Default':''}</div></span></button>`).join('')}</div>
+    <button class="addpass" style="margin-top:10px" data-a="toastMsg" data-m="Add card form opens here (prototype)">${I('plus')}Add payment method</button>`);
+}
 /* ---------- Routes ---------- */
 function renderRoutes(){
   const q = S.routeQ.toLowerCase();
@@ -2659,7 +2758,7 @@ function renderPage(){
     changePassword:`<div class="pad stack">${inp('pw0','Current password','','password','••••••••')}${inp('pw1','New password','','password','At least 8 characters')}${inp('pw2','Confirm new password','','password','Type it again')}
       <div class="card small"><b>Password must have</b><div class="muted">${Is('check',14)} 8+ characters<br>${Is('check',14)} A number or symbol<br>${Is('check',14)} Upper and lower case letters</div></div>
       <button class="btn btn-primary full" data-a="savePage" data-m="Password updated">${I('lock')}Update password</button></div>`,
-    payment:`<div class="pad stack"><div class="list"><div class="li"><span class="lic">${I('card')}</span><span class="grow"><b>Visa •••• 4417</b><div class="cap">Expires 08/29 · Default</div></span><span class="st ok">${I('check')}Default</span></div><div class="li"><span class="lic">${I('card')}</span><span class="grow"><b>Mastercard •••• 2208</b><div class="cap">Expires 03/28</div></span></div></div>
+    payment:`<div class="pad stack"><p class="small muted" style="margin:0">Tap a card to make it your default. RocWay charges your default card for tickets and passes.</p><div class="list" role="radiogroup" aria-label="Default card">${S.cards.map(c => `<button class="li cardrow ${S.card===c.id?'sel':''}" role="radio" aria-checked="${S.card===c.id}" data-a="setCard" data-id="${c.id}"><span class="rdo"></span><span class="lic">${I('card')}</span><span class="grow"><b>${cardName(c)}</b><div class="cap">Expires ${c.exp}</div></span>${S.card===c.id?`<span class="st ok">${I('check')}Default</span>`:'<span class="cap">Set as default</span>'}</button>`).join('')}</div>
       <button class="addpass" data-a="toastMsg" data-m="Add card form opens here (prototype)">${I('plus')}Add payment method</button></div>`,
     myProfile:`<div class="pad stack"><div class="card row" style="gap:14px"><span class="avatar" style="width:64px;height:64px;font-size:22px">JD</span><div><div class="h2">John Doe</div><div class="small muted">Rider since Aug 2026 · Rochester, NY</div></div></div>
       <div class="statgrid"><div class="stat"><b>48</b><span class="cap">trips</span></div><div class="stat"><b>${S.favRoutes.size}</b><span class="cap">saved routes</span></div><div class="stat"><b>31 kg</b><span class="cap">CO₂ saved</span></div></div>
@@ -2674,7 +2773,7 @@ function renderPage(){
 
 /* ---------- Help ---------- */
 function renderHelp(){
-  const faqs = [['How do I get live arrival alerts?','Go to Nearby and tap the bell on a stop. You get an alert when a bus is under 10 minutes away, including where it last stopped and how far away it is.'],['How do I plan a trip with stops?','Open Trip, choose Multi-stop, then tap Add stop. You can add up to 3 stops and set how long you stay at each.'],['What do Night paths do?','Night paths prefer well-lit, busier streets and lit stops, and let you share your live trip with someone.'],['How do I show my pass to the driver?','Open Wallet → Passes and tap your pass. It gets bigger and the screen brightens so it scans easily.'],['Can I change colors for color blindness?','Yes. Menu → Swap Theme → Color vision.']];
+  const faqs = [['How do I get live arrival alerts?','Go to Nearby and tap the bell on a stop. You get an alert when a bus is under 10 minutes away, including where it last stopped and how far away it is.'],['How do I plan a trip with stops?','Open Trip and tap + Add a stop under your destination. Stops go between From and To. You can add up to 3 and set how long you stay at each.'],['What do Night paths do?','Night paths prefer well-lit, busier streets and lit stops, and let you share your live trip with someone.'],['How do I show my pass to the driver?','Open Passes in the bottom bar and tap your pass. It gets bigger and the screen brightens so it scans easily.'],['Can I change colors for color blindness?','Yes. Menu → Swap Theme → Color vision.']];
   $('#v-help').innerHTML = `<div class="pad stack">
    <div class="list">${faqs.map(([q,a],i) => `<div class="acc ${S['faq'+i]?'open':''}"><button class="acc-b" data-a="faq" data-k="${i}" aria-expanded="${!!S['faq'+i]}" style="font-size:16px">${q}${I('chevD','chev')}</button><div class="acc-p"><p class="small" style="margin:0;padding:0 16px 12px">${a}</p></div></div>`).join('')}</div>
    <div class="list"><button class="li" data-a="toastMsg" data-m="Calling RTS Customer Service…"><span class="lic">${I('phone')}</span><span class="grow">Contact RTS Customer Service</span>${I('chevR','chev')}</button></div>
@@ -2687,15 +2786,22 @@ function renderHelp(){
 
 /* ---------- Sheet ---------- */
 function sheet(html){ $('#sheet').innerHTML = `<div class="grab" style="width:40px;height:5px;border-radius:3px;background:var(--border);margin:6px auto 10px"></div>` + html; $('#sheetwrap').classList.add('on'); }
-function closeSheet(){ $('#sheetwrap').classList.remove('on'); }
+function closeSheet(){ $('#sheetwrap').classList.remove('on');
+  if (S.reopenDD){ const r = S.reopenDD; S.reopenDD = null; S.ddHost = r.host; S.ddOpen = r.k; ddRender(); } }
+const MAP_STYLES = [['light','Light','#F2F3F5','#FFFFFF','#D9DCE1'],['dark','Dark','#2A2C30','#3A3D42','#1E2023'],['real','Realistic','#E9E6E0','#FFFFFF','#CDE6C2']];
+const mapSwatch = (a,b,g) => `<span class="mapsw" style="background:${a}"><i style="left:-4px;right:-4px;top:16px;height:6px;background:${b};transform:rotate(-12deg)"></i><i style="left:22px;top:-4px;bottom:-4px;width:5px;background:${b}"></i><i style="left:34px;top:4px;width:14px;height:10px;background:${g};border-radius:3px"></i></span>`;
 function modesSheet(){
   const m = S.modesOn, row = (k, ic, t, d) => `<div class="modecard"><span class="mi">${I(ic)}</span><div style="flex:1"><b>${t}</b><div class="small muted">${d}</div></div><button class="switch ${m[k]?'on':''}" data-a="toggleMode" data-k="${k}" role="switch" aria-checked="${m[k]}" aria-label="${t}"></button></div>`;
   sheet(`<div class="sh"><span class="h2">Travel options</span><button class="iconbtn" data-a="closeSheet" aria-label="Close">${I('x')}</button></div>
+    <div class="sect" style="margin-top:0">Trip modes</div>
     <p class="small muted" style="margin:0 0 6px">These apply to every trip you plan.</p>
     ${row('weather','snow','Weather mode','Sheltered stops and shorter walks during snow, rain and cold.')}
     ${row('night','moon','Night paths','Well-lit, busier streets and stops. Avoids isolated waits.')}
     ${row('access','access','Accessibility','Wheelchair & crutch friendly: step-free stops, working elevators and ramps, no stairs.')}
-    <button class="btn btn-primary full" style="margin-top:12px" data-a="closeSheet">Done</button>`);
+    <div class="sect" style="margin-top:6px">Map style</div>
+    <div class="mapstyles" role="radiogroup" aria-label="Map style">${MAP_STYLES.map(([k,l,a,b,g]) => `<button class="${S.mapStyle===k?'sel':''}" data-a="setMapStyle" data-k="${k}" role="radio" aria-checked="${S.mapStyle===k}">${mapSwatch(a,b,g)}${l}</button>`).join('')}</div>
+    <p class="small muted" style="margin:10px 2px 0">Need dark mode, high contrast or color-blind friendly colors? View more accessibility options <button class="linkbtn" style="font-size:inherit;padding:0;min-height:0;text-decoration:underline" data-a="openThemeFromModes">here</button>.</p>
+    <button class="btn btn-primary full" style="margin-top:14px" data-a="closeSheet">Done</button>`);
 }
 const MODE_MAP = {weather:['shelter','shortwalk'],night:['lit','isolated'],access:['wheel','crutch']};
 function setMode(k, on){ S.modesOn[k] = on; S.F[k] = on ? [...MODE_MAP[k]] : []; }
@@ -2711,6 +2817,7 @@ const A = {
   noop:()=>{},
   drawerGo:(e)=>{ closeDrawer(); const v = e.dataset.v; v==='home' ? tab('home') : go(v); },
   modes:modesSheet,
+  openThemeFromModes:()=>{ closeSheet(); go('theme'); },
   toggleMode:(e)=>{ const k = e.dataset.k; setMode(k, !S.modesOn[k]); e.classList.toggle('on', S.modesOn[k]); e.setAttribute('aria-checked', S.modesOn[k]); renderHome();
     toast(`${{weather:'Weather mode',night:'Night paths',access:'Accessibility'}[k]} ${S.modesOn[k]?'on — trip filters updated':'off'}`); },
   quickMode:(e)=>{ const k = e.dataset.k; setMode(k, !S.modesOn[k]); renderHome(); toast(S.modesOn[k]?'Weather mode on — sheltered stops preferred':'Weather mode off'); },
@@ -2739,8 +2846,9 @@ const A = {
   quickTo:(e)=>{ S.to = e.dataset.to; S.tt = 'one'; tab('trip'); },
   openSaved:(e,ev)=>{ if (ev && ev.target.closest('.bellbtn')) return; const s = S.saved.get(e.dataset.key); if (!s) return; Object.assign(S, {tt:s.tt, from:s.from, to:s.to, stops:s.stops.map(x=>({...x}))}); S.curTrip = s.key; S.tab = 'trip'; S.stack = ['tripDetail']; renderView('tripDetail'); show(true); },
   pickPlace:(e)=>{ setField(e.dataset.field, e.dataset.to); $('#suggest').classList.remove('on'); renderTrip(); },
-  tripType:(e)=>{ S.tt = e.dataset.k; if (S.tt==='multi' && !S.stops.length) S.stops = [{name:'Wegmans · Calkins Rd', stay:30}]; renderTrip(); },
-  addStop:()=>{ if (S.stops.length>=3) return; S.stops.push({name:'', stay:30}); renderTrip(); setTimeout(() => { const i = $('#stop'+(S.stops.length-1)); if (i) i.focus(); }, 30); },
+  tripType:(e)=>{ const k = e.dataset.k; if (k==='one' && S.tt==='multi') return; if (k==='round' && S.stops.length){ S.stops = []; toast('Stops removed for a round trip','info'); } S.tt = k; renderTrip(); },
+  addStop:()=>{ if (S.stops.length>=3) return; if (S.tt!=='multi'){ S.tt = 'multi'; S.stops = []; } S.stops.push({name:'', stay:30}); renderTrip(); setTimeout(() => { const i = $('#stop'+(S.stops.length-1)); if (i) i.focus(); }, 30); },
+  insStop:(e)=>{ if (S.stops.length>=3) return; const at = +e.dataset.i; S.stops.splice(at, 0, {name:'', stay:30}); renderTrip(); setTimeout(() => { const i = $('#stop'+at); if (i) i.focus(); }, 30); },
   rmStop:(e)=>{ S.stops.splice(+e.dataset.i, 1); if (!S.stops.length) S.tt = 'one'; renderTrip(); },
   stay:(e)=>{ const s = S.stops[+e.dataset.i], opts = [15,30,45,60,90]; s.stay = opts[(opts.indexOf(s.stay)+1) % opts.length]; renderTrip(); },
   swapTrip:()=>{ if (S.tt==='multi'){ const all = [S.from, ...S.stops.map(s=>s.name), S.to].reverse(); const stays = S.stops.map(s=>s.stay).reverse(); S.from = all[0]; S.to = all[all.length-1]; S.stops = all.slice(1,-1).map((n,i)=>({name:n, stay:stays[i]})); }
@@ -2753,7 +2861,7 @@ const A = {
     if (k==='modes' && !arr.length) arr.push(v);
     syncModes(); ddRender(); },
   optWhen:(e)=>{ S.F.when = e.dataset.v; if (S.F.when!=='now' && S.F.timeD < new Date()) S.F.timeD = addMin(roundUp(new Date()),30); ddRender(); },
-  pickTime:(e)=>{ closeDD(); timePicker(e.dataset.k); },
+  pickTime:(e)=>{ if (e.dataset.k==='when'){ S.reopenDD = {k:S.ddOpen || 'opts', host:S.ddHost}; } else closeDD(); timePicker(e.dataset.k); },
   pickOpt:(e)=>{ const it = PICK && PICK.items[+e.dataset.i]; if (it) PICK(it); },
   optConn:(e)=>{ S.F.connect = e.dataset.v; ddRender(); },
   optNoXfer:()=>{ S.F.noxfer = !S.F.noxfer; ddRender(); },
@@ -2783,6 +2891,10 @@ const A = {
       else toast('Reminder off','info'); }); },
   shareTrip:()=>toast('Live trip link sent to Mom · she can see when you arrive'),
   buy:()=>buySheet(),
+  payWith:()=>cardPicker(),
+  backToBuy:()=>buySheet(),
+  pickCard:(e)=>{ S.card = e.dataset.id; toast(`Paying with ${cardName(curCard())} · now your default card`); buySheet(); },
+  setCard:(e)=>{ if (S.card===e.dataset.id) return; S.card = e.dataset.id; renderPage(); toast(`${cardName(curCard())} is now your default card`); },
   fare:(e)=>{ document.querySelectorAll('#sheet [data-a="fare"]').forEach(b => { const on = b===e; b.setAttribute('aria-checked',on); b.querySelector('.opt').classList.toggle('sel',on); });
     $('#payAmt').textContent = e.querySelector('.mono').textContent; S.fare = e.dataset.k; },
   pay:()=>{ const b = $('#payBtn'); b.disabled = true; b.innerHTML = '<span class="spinner"></span>Processing…';
@@ -2828,8 +2940,8 @@ const A = {
      <div class="list">${[['Day Pass','Unlimited rides until 3 AM','$3.00'],['3-Day Pass','Unlimited for 3 days','$7.00'],['31-Day Pass','Unlimited for 31 days','$56.00'],['Stored value','Add money, pay per ride','$5+'],['Student U-Pass','Link a school ID','Free']].map(([a,b,p]) =>
       `<button class="li" data-a="addPassType" data-n="${a}"><span class="lic">${I('ticket')}</span><span class="grow"><b>${a}</b><div class="cap">${b}</div></span><b class="mono">${p}</b></button>`).join('')}</div>
      <p class="cap" style="text-align:center;margin:12px 0 0">Sample prices for prototype purposes.</p>`),
-  addPassType:(e)=>{ const n = e.dataset.n; S.passes.push({id:'p'+Date.now(),name:n,sub:n==='Stored value'?'$5.00 balance':'Ready to activate',exp:'Added today',seed:Date.now()%97,cls:'ride'}); closeSheet(); renderWallet(); toast(`${n} added to Wallet`); },
-  setMapStyle:(e)=>{ const k = e.dataset.k; if (k===S.mapStyle) return; S.mapStyle = k; retheme(); renderTheme(); toast(`${{light:'Light',dark:'Dark',real:'Realistic'}[k]} map on`); },
+  addPassType:(e)=>{ const n = e.dataset.n; S.passes.push({id:'p'+Date.now(),name:n,sub:n==='Stored value'?'$5.00 balance':'Ready to activate',exp:'Added today',seed:Date.now()%97,cls:'ride'}); closeSheet(); renderWallet(); toast(`${n} added to Passes`); },
+  setMapStyle:(e)=>{ const k = e.dataset.k; if (k===S.mapStyle) return; S.mapStyle = k; retheme(); if (cur()==='theme') renderTheme(); if ($('#sheetwrap.on .mapstyles')) modesSheet(); toast(`${{light:'Light',dark:'Dark',real:'Realistic'}[k]} map on`); },
   setTheme:(e)=>{ const k = e.dataset.k; if (k===S.theme) return; withVT(() => { S.theme = k; applyTheme(); renderTheme(); }); },
   setVision:(e)=>{ const k = e.dataset.k; if (k===S.vision) return; withVT(() => { S.vision = k; applyTheme(); renderTheme(); }); toast(`${VISIONS.find(v=>v[0]===k)[1]} colors applied`); },
   notifSet:(e)=>{ const k = e.dataset.k; S.notifSet[k] = !S.notifSet[k]; renderNotifs(); },
@@ -2847,7 +2959,7 @@ const A = {
 };
 app.addEventListener('click', ev => {
   const t = ev.target.closest('[data-a]');
-  if (S.ddOpen && !ev.target.closest('.ddpanel') && !ev.target.closest('.dd')) closeDD();
+  if (S.ddOpen && !ev.target.closest('.ddpanel') && !ev.target.closest('.dd') && !ev.target.closest('#sheetwrap')) closeDD();
   if (!t || !app.contains(t)) return;
   const f = A[t.dataset.a]; if (f) f(t, ev);
 });
